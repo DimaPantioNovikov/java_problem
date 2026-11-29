@@ -202,12 +202,34 @@ public class ExcelManager {
 
     private static int getNumber(Row row, int column) {
         Cell cell = row.getCell(column);
-        if (cell == null || cell.getCellType() == CellType.BLANK) {
+        if (cell == null) {
             return 0;
         }
-        if (cell.getCellType() == CellType.STRING) {
-            return Integer.parseInt(cell.getStringCellValue());
+        switch (cell.getCellType()) {
+            case NUMERIC:
+                return (int) Math.round(cell.getNumericCellValue());
+            case FORMULA:
+                // Результат формули може бути числом або текстом.
+                if (cell.getCachedFormulaResultType() == CellType.NUMERIC) {
+                    return (int) Math.round(cell.getNumericCellValue());
+                }
+                return parseInt(cell.getStringCellValue());
+            case STRING:
+                return parseInt(cell.getStringCellValue());
+            default: // BLANK, BOOLEAN, ERROR
+                return 0;
         }
-        return (int) cell.getNumericCellValue();
+    }
+
+    // Не падаємо, якщо користувач ввів у вікні текст замість числа ("abc", "12,5", порожньо).
+    private static int parseInt(String text) {
+        if (text == null || text.isBlank()) {
+            return 0;
+        }
+        try {
+            return (int) Math.round(Double.parseDouble(text.trim().replace(',', '.')));
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 }
