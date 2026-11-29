@@ -1,11 +1,21 @@
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 
 public class Main {
 
-    private static final String FILE_NAME = "Library_Store_Data.xlsx";
+    /* Works both from the project directory and when Main is run from src/. */
+    private static final String FILE_NAME = getDataFileName();
+
+    private static String getDataFileName() {
+        Path fileInSourceDirectory = Path.of("src", "Library_Store_Data.xlsx");
+        return Files.exists(fileInSourceDirectory)
+                ? fileInSourceDirectory.toString()
+                : "Library_Store_Data.xlsx";
+    }
 
     public static void main(String[] args) {
 
