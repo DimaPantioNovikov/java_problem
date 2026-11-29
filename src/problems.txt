@@ -1,0 +1,26 @@
+build failed
+ExcelManager.java
+package org.apache.poi.xssf.usermodel does not exist
+cannot find symbol class Row
+package org.apache.poi.ss.usermodel does not exist
+cannot find symbol class Workbook
+cannot find symbol class XSSFWorkbook
+cannot find symbol class Sheet
+cannot find symbol class CellStyle
+cannot find symbol class Font
+package IndexedColors does not exist
+package IndexedColors does not exist
+cannot find symbol variable FillPatternType
+cannot find symbol variable HorizontalAlignment
+cannot find symbol variable VerticalAlignment
+cannot find symbol class Row
+cannot find symbol class Cell
+cannot find symbol class Row
+package org.apache.poi.ss.util does not exist
+cannot find symbol class Workbook
+cannot find symbol class XSSFWorkbook
+cannot find symbol class Sheet
+cannot find symbol class Row
+cannot find symbol class Cell
+cannot find symbol variable CellType
+cannot find symbol variable CellType
